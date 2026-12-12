@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-off-suite-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI-off-suite with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-off-suite-offline"
+Upstream = "https://github.com/Off-Live/ComfyUI-off-suite"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI-off-suite (Offline)"
+Icon = ""
