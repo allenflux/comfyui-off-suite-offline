@@ -1,4 +1,4 @@
-# ComfyUI-off-suite · 接线图册
+# off-suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[上一页](ports-01.md)
 
@@ -19,17 +19,7 @@
 
 工作流标识 `OFF SEGS to Image`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["OFF SEGS to Image"]
-    A["segs · SEGS"] -->|必填| N
-    B["fallback_image_opt · IMAGE"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![OFF SEGS to Image · 接线图](art/node-011.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +33,7 @@ flowchart LR
 
 工作流标识 `Paste Face Segment to Image`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["Paste Face Segment to Image"]
-    A["orig_image · IMAGE<br/>crop_image · IMAGE<br/>crop_data · CROP_DATA"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Paste Face Segment to Image · 接线图](art/node-012.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -66,15 +48,7 @@ flowchart LR
 
 工作流标识 `Query Gender and Age`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["Query Gender and Age"]
-    A["model · INSIGHTFACE<br/>image · IMAGE"] -->|必填| N
-    N -->|输出| Z["STRING<br/>NUMBER"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Query Gender and Age · 接线图](art/node-013.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -89,15 +63,7 @@ flowchart LR
 
 工作流标识 `RandomSeedfromList`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["Random Seed from List"]
-    A["seed_string · STRING"] -->|必填| N
-    N -->|输出| Z["INT"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Random Seed from List · 接线图](art/node-014.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -110,15 +76,7 @@ flowchart LR
 
 工作流标识 `Safe Mask to Image`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["Safe Mask to Image"]
-    A["mask · MASK<br/>image · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Safe Mask to Image · 接线图](art/node-015.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -132,15 +90,7 @@ flowchart LR
 
 工作流标识 `SEGS to Face Crop Data`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["SEGS to Face Crop Data"]
-    A["segs · SEGS<br/>face_index · INT"] -->|必填| N
-    N -->|输出| Z["IMAGE<br/>CROP_DATA"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SEGS to Face Crop Data · 接线图](art/node-016.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -155,15 +105,7 @@ flowchart LR
 
 工作流标识 `VAE Encode For Inpaint V2`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["VAE Encode For Inpaint V2"]
-    A["pixels · IMAGE<br/>vae · VAE<br/>mask · MASK<br/>mask_blur · INT"] -->|必填| N
-    N -->|输出| Z["LATENT<br/>IMAGE<br/>MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![VAE Encode For Inpaint V2 · 接线图](art/node-017.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -181,15 +123,7 @@ flowchart LR
 
 工作流标识 `Watermarking`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["Watermarking"]
-    A["source · IMAGE<br/>watermark · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Watermarking · 接线图](art/node-018.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|

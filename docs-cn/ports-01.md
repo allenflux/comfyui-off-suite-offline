@@ -1,4 +1,4 @@
-# ComfyUI-off-suite · 接线图册
+# off-suite · 接线图册
 
 [返回节点索引](../README.md#catalog)　·　[下一页](ports-02.md)
 
@@ -21,15 +21,7 @@
 
 工作流标识 `GW Number Formatting`　·　菜单 `GW`
 
-```mermaid
-flowchart LR
-    N["GW Number Formatting Node"]
-    A["input_number · INT<br/>width · INT"] -->|必填| N
-    N -->|输出| Z["STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![GW Number Formatting Node · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -43,15 +35,7 @@ flowchart LR
 
 工作流标识 `Apply CLAHE`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["Apply CLAHE"]
-    A["image · IMAGE<br/>clip_limit · FLOAT<br/>grid_size · INT"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Apply CLAHE · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -66,17 +50,7 @@ flowchart LR
 
 工作流标识 `Cached Image Load From URL`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["Cached Image Load From URL"]
-    A["url · STRING"] -->|必填| N
-    B["keep_alpha_channel · BOOLEAN<br/>output_mode · BOOLEAN"] -->|可选| N
-    N -->|输出| Z["images · IMAGE<br/>masks · MASK<br/>has_image · BOOLEAN"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Cached Image Load From URL · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -93,15 +67,7 @@ flowchart LR
 
 工作流标识 `CalcMaskBound`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["Calculate mask bound"]
-    A["mask · MASK<br/>padding · INT<br/>ratio · FLOAT"] -->|必填| N
-    N -->|输出| Z["INT<br/>INT<br/>INT<br/>INT<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Calculate mask bound · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -121,15 +87,7 @@ flowchart LR
 
 工作流标识 `Crop Center with SEGS`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["Crop Center with SEGS"]
-    A["segs · SEGS<br/>image · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Crop Center with SEGS · 接线图](art/node-005.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -143,15 +101,7 @@ flowchart LR
 
 工作流标识 `Dilate Mask for Each Face`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["Dilate Mask for Each Face"]
-    A["mask · MASK<br/>segs · SEGS<br/>dilation_factor · FLOAT"] -->|必填| N
-    N -->|输出| Z["MASK"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Dilate Mask for Each Face · 接线图](art/node-006.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -166,15 +116,7 @@ flowchart LR
 
 工作流标识 `Crop Center wigh SEGS`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["DONT USE THIS"]
-    A["segs · SEGS<br/>image · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![DONT USE THIS · 接线图](art/node-007.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -188,15 +130,7 @@ flowchart LR
 
 工作流标识 `Grid Image from batch (OFF)`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["Grid Image from batch (OFF)"]
-    A["images · IMAGE<br/>border_width · INT<br/>number_of_columns · INT<br/>max_cell_size · INT<br/>另有 5 项"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Grid Image from batch (OFF) · 接线图](art/node-008.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -217,15 +151,7 @@ flowchart LR
 
 工作流标识 `Image Crop Fit`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["Image Crop Fit Node"]
-    A["image · IMAGE"] -->|必填| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Crop Fit Node · 接线图](art/node-009.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -238,17 +164,7 @@ flowchart LR
 
 工作流标识 `Image Resize Fit`　·　菜单 `OFF`
 
-```mermaid
-flowchart LR
-    N["Image Resize Fit"]
-    A["image · IMAGE"] -->|必填| N
-    B["size · INT"] -->|可选| N
-    N -->|输出| Z["IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Image Resize Fit · 接线图](art/node-010.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
