@@ -1,3 +1,66 @@
+# off suite
+
+把分割结果转为可裁剪的人脸区域，逐个处理后再贴回原图。配套工具可调整遮罩边界、增强局部对比度，并将一批结果排成网格。
+
+[节点索引](#catalog)　·　[示例工作流 ↗](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/149-clahe-batch.json)　·　[打包说明](PACKAGING.md)　·　[原版说明](#original)
+
+## 使用示例
+
+```mermaid
+flowchart LR
+    A["接入人脸分割结果"] --> B["转为人脸裁剪区域"] --> C["逐个调整局部画面"] --> D["按区域贴回原图"]
+    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
+    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
+    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
+```
+
+## 安装与定位
+
+接口参考版本 **1.0.3**　·　**18** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
+
+在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+
+```bash
+comfy node install comfyui-off-suite-offline@1.0.3 --mode local --no-deps --exit-on-fail
+```
+
+重启 ComfyUI 后，在画布上双击并搜索 **GW Number Formatting Node**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+
+<a name="catalog"></a>
+
+## 节点索引
+
+点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+
+| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
+|:---|:---|---:|:---|
+| [GW Number Formatting Node](docs-cn/ports-01.md#node-1) | `GW Number Formatting` | 2 / 0 | `STRING` |
+| [Apply CLAHE](docs-cn/ports-01.md#node-2) | `Apply CLAHE` | 3 / 0 | `IMAGE` |
+| [Cached Image Load From URL](docs-cn/ports-01.md#node-3) | `Cached Image Load From URL` | 1 / 2 | `IMAGE` · `MASK` · `BOOLEAN` |
+| [Calculate mask bound](docs-cn/ports-01.md#node-4) | `CalcMaskBound` | 3 / 0 | `INT` |
+| [Crop Center with SEGS](docs-cn/ports-01.md#node-5) | `Crop Center with SEGS` | 2 / 0 | `IMAGE` |
+| [Dilate Mask for Each Face](docs-cn/ports-01.md#node-6) | `Dilate Mask for Each Face` | 3 / 0 | `MASK` |
+| [DONT USE THIS](docs-cn/ports-01.md#node-7) | `Crop Center wigh SEGS` | 2 / 0 | `IMAGE` |
+| [Grid Image from batch (OFF)](docs-cn/ports-01.md#node-8) | `Grid Image from batch (OFF)` | 9 / 0 | `IMAGE` |
+| [Image Crop Fit Node](docs-cn/ports-01.md#node-9) | `Image Crop Fit` | 1 / 0 | `IMAGE` |
+| [Image Resize Fit](docs-cn/ports-01.md#node-10) | `Image Resize Fit` | 1 / 1 | `IMAGE` |
+| [OFF SEGS to Image](docs-cn/ports-02.md#node-11) | `OFF SEGS to Image` | 1 / 1 | `IMAGE` |
+| [Paste Face Segment to Image](docs-cn/ports-02.md#node-12) | `Paste Face Segment to Image` | 3 / 0 | `IMAGE` |
+| [Query Gender and Age](docs-cn/ports-02.md#node-13) | `Query Gender and Age` | 2 / 0 | `STRING` · `NUMBER` |
+| [Random Seed from List](docs-cn/ports-02.md#node-14) | `RandomSeedfromList` | 1 / 0 | `INT` |
+| [Safe Mask to Image](docs-cn/ports-02.md#node-15) | `Safe Mask to Image` | 2 / 0 | `IMAGE` |
+| [SEGS to Face Crop Data](docs-cn/ports-02.md#node-16) | `SEGS to Face Crop Data` | 2 / 0 | `IMAGE` · `CROP_DATA` |
+| [VAE Encode For Inpaint V2](docs-cn/ports-02.md#node-17) | `VAE Encode For Inpaint V2` | 4 / 0 | `LATENT` · `IMAGE` · `MASK` |
+| [Watermarking](docs-cn/ports-02.md#node-18) | `Watermarking` | 2 / 0 | `IMAGE` |
+
+<a name="original"></a>
+
+## 原版说明
+
+<details>
+<summary>展开查看原有文档、来源与版本说明</summary>
+
 # comfyui-off-suite-offline
 
 Offline-ready, memory-guarded repackaging of [ComfyUI-off-suite](https://github.com/Off-Live/ComfyUI-off-suite) (`unknown`) for air-gapped ComfyUI deployments and memory-bounded containers.
@@ -10,3 +73,6 @@ Offline-ready, memory-guarded repackaging of [ComfyUI-off-suite](https://github.
 - **CPU-only & headless safety**: Guarded `0` `torch.cuda.empty_cache()` call(s) and `0` top-level `PromptServer.instance` reference(s).
 - **Local static assets**: all local / no remote runtime assets; stripped `0` remote `<img>` tag(s) from node descriptions.
 - **Built-in offline fallbacks**: none required.
+
+
+</details>
