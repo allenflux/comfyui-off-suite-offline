@@ -1,61 +1,72 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="off-suite · 逐个裁出人脸并将修饰结果贴回原图"></h1>
+# off-suite
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/149-clahe-batch.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-把分割结果转为可裁剪的人脸区域，逐个处理后再贴回原图。配套工具可调整遮罩边界、增强局部对比度，并将一批结果排成网格。
+## 简介
 
-## 使用示例
+把分割结果转为可裁剪的人脸区域，逐个处理后再贴回原图。
 
-![接入人脸分割结果 → 转为人脸裁剪区域 → 逐个调整局部画面 → 按区域贴回原图](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 按 `face_index` 选择分割结果中的人脸
+- 局部对比度增强可调整裁剪阈值和网格大小
+- 用 `CROP_DATA` 保存回贴位置
+
+<a name="catalog"></a>
+
+[查看全部 18 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>分别处理合照中的每张脸</summary>
+
+处理合照时，先把人脸分割结果转换为独立裁剪区域，逐个调整局部对比度或遮罩边界，再按记录的位置把每张脸贴回原图。
+
+相关节点　[SEGS to Face Crop Data](docs-cn/ports-02.md#node-16) · [Apply CLAHE](docs-cn/ports-01.md#node-2) · [Paste Face Segment to Image](docs-cn/ports-02.md#node-12)
+
+![分别处理合照中的每张脸](docs-cn/art/workflow.svg)
+
+![SEGS to Face Crop Data 接线图](docs-cn/art/node-016.svg)
+
+</details>
+
+<details>
+<summary>批量增强局部对比度</summary>
+
+对两张图应用 CLAHE，将 `clip_limit` 设为 `1.5`，`grid_size` 设为 `4`。
+
+示例节点　[Apply CLAHE](docs-cn/ports-01.md#node-2)
+
+![批量增强局部对比度](docs-cn/art/node-002.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+[批量增强局部对比度 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/149-clahe-batch.json)
+
+预览图尺寸应为 `96 × 64` 像素。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.3**　·　**18** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-off-suite-offline@1.0.3 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **GW Number Formatting Node**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `SEGS to Face Crop Data`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [GW Number Formatting Node](docs-cn/ports-01.md#node-1) | `GW Number Formatting` | 2 / 0 | `STRING` |
-| [Apply CLAHE](docs-cn/ports-01.md#node-2) | `Apply CLAHE` | 3 / 0 | `IMAGE` |
-| [Cached Image Load From URL](docs-cn/ports-01.md#node-3) | `Cached Image Load From URL` | 1 / 2 | `IMAGE` · `MASK` · `BOOLEAN` |
-| [Calculate mask bound](docs-cn/ports-01.md#node-4) | `CalcMaskBound` | 3 / 0 | `INT` |
-| [Crop Center with SEGS](docs-cn/ports-01.md#node-5) | `Crop Center with SEGS` | 2 / 0 | `IMAGE` |
-| [Dilate Mask for Each Face](docs-cn/ports-01.md#node-6) | `Dilate Mask for Each Face` | 3 / 0 | `MASK` |
-| [DONT USE THIS](docs-cn/ports-01.md#node-7) | `Crop Center wigh SEGS` | 2 / 0 | `IMAGE` |
-| [Grid Image from batch (OFF)](docs-cn/ports-01.md#node-8) | `Grid Image from batch (OFF)` | 9 / 0 | `IMAGE` |
-| [Image Crop Fit Node](docs-cn/ports-01.md#node-9) | `Image Crop Fit` | 1 / 0 | `IMAGE` |
-| [Image Resize Fit](docs-cn/ports-01.md#node-10) | `Image Resize Fit` | 1 / 1 | `IMAGE` |
-| [OFF SEGS to Image](docs-cn/ports-02.md#node-11) | `OFF SEGS to Image` | 1 / 1 | `IMAGE` |
-| [Paste Face Segment to Image](docs-cn/ports-02.md#node-12) | `Paste Face Segment to Image` | 3 / 0 | `IMAGE` |
-| [Query Gender and Age](docs-cn/ports-02.md#node-13) | `Query Gender and Age` | 2 / 0 | `STRING` · `NUMBER` |
-| [Random Seed from List](docs-cn/ports-02.md#node-14) | `RandomSeedfromList` | 1 / 0 | `INT` |
-| [Safe Mask to Image](docs-cn/ports-02.md#node-15) | `Safe Mask to Image` | 2 / 0 | `IMAGE` |
-| [SEGS to Face Crop Data](docs-cn/ports-02.md#node-16) | `SEGS to Face Crop Data` | 2 / 0 | `IMAGE` · `CROP_DATA` |
-| [VAE Encode For Inpaint V2](docs-cn/ports-02.md#node-17) | `VAE Encode For Inpaint V2` | 4 / 0 | `LATENT` · `IMAGE` · `MASK` |
-| [Watermarking](docs-cn/ports-02.md#node-18) | `Watermarking` | 2 / 0 | `IMAGE` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
