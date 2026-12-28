@@ -4,7 +4,7 @@ import math
 import numpy as np
 from PIL import Image, ImageOps, ImageDraw
 from .util import tensor2pil, pil2tensor, empty_pil_tensor, crop_image
-import cv2
+from .._offline_cv2 import cv2
 
 class OFFImageResizeFit:
     def __init__(self):

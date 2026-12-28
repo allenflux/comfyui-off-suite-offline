@@ -15,7 +15,7 @@ _om = _load_offline_mem_helper()
 import torch
 import torchvision
 import math
-import cv2
+from .._offline_cv2 import cv2
 import numpy as np
 
 class VAEEncodeForInpaintV2:

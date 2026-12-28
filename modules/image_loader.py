@@ -81,21 +81,24 @@ def cached_image_load_from_url(url: str):
       etag = cache_metadata[url_hash]
       header['If-None-Match'] = etag
 
-    response = requests.get(url, timeout = 20, headers=header)
+    from ._safe_net import bounded_download_bytes
+    _st, _hdrs, _payload = bounded_download_bytes(
+      url, headers=header, connect_timeout=10, read_timeout=20, total_timeout=45,
+      max_bytes=64 * 1024 * 1024, allow_redirects=False, trust_env=False,
+      validate_ssrf=True, allow_env_vars=("OFFSUITE_ALLOWED_URL_HOSTS",),
+      block_private=True, raise_for_status=False, return_response_meta=True,
+    )
 
-    if response.status_code == 304:
+    if _st == 304:
       print("yeah cached!")
-    elif response.status_code == 200:
+    elif _st == 200:
       file_path = os.path.join(cache_path,url_hash)
       with open(file_path,"wb") as f:
-        f.write(response.content) 
-      if 'Etag' not in response.headers:
-        cache_metadata[url_hash] = ''
-      else:
-        cache_metadata[url_hash] = response.headers['ETag']
-        print(response.headers['Etag'])
+        f.write(_payload)
+      _etag = _hdrs.get("ETag") or _hdrs.get("Etag") or ""
+      cache_metadata[url_hash] = _etag
     else:
-      raise Exception(response.text)
+      raise RuntimeError(f"Image fetch failed with HTTP {_st}.")
 
     with open(cache_metadata_file,"w") as f:
       json.dump(cache_metadata,f)
@@ -111,11 +114,7 @@ def load_images_from_url(urls: List[str], keep_alpha_channel=False):
         if url.startswith("data:image/"):
             i = Image.open(io.BytesIO(base64.b64decode(url.split(",")[1])))
         elif url.startswith("file://"):
-            url = url[7:]
-            if not os.path.isfile(url):
-                raise Exception(f"File {url} does not exist")
-
-            i = Image.open(url)
+            raise ValueError("file:// URLs are disabled for security.")
         elif url.startswith("http://") or url.startswith("https://"):
             i= cached_image_load_from_url(url)
         elif url.startswith("/view?"):
